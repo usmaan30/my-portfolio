@@ -56,14 +56,6 @@ export const featuredProjects = [
 
 export const moreProjects = [
   {
-    title: "Adopt Me",
-    description:
-      "A pet adoption app. Search by location, animal and breed, then open a pet to see its details.",
-    tech: "React",
-    live: "https://adopt-mee-please.netlify.app/",
-    code: "https://github.com/usmaan30/adopt-me",
-  },
-  {
     title: "Used car marketplace",
     description:
       "A practice interface for browsing cars, with filters, sorting, and grid and list views.",
