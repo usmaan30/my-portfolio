@@ -1,152 +1,104 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { Link } from "react-scroll";
-import { FaLinkedin, FaGithub } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
-import { BsFillPersonLinesFill } from "react-icons/bs";
+import useActiveSection from "../hooks/useActiveSection";
+import SocialLinks from "./SocialLinks";
+
+const sections = ["home", "portfolio", "about", "experience", "contact"];
 
 const NavBar = () => {
-  const [nav, setNav] = useState(false);
+  const [open, setOpen] = useState(false);
+  const active = useActiveSection(sections);
 
-  const links = [
-    {
-      id: 1,
-      link: "home",
-    },
-    {
-      id: 2,
-      link: "about",
-    },
-    {
-      id: 3,
-      link: "portfolio",
-    },
-    {
-      id: 4,
-      link: "experience",
-    },
-    {
-      id: 5,
-      link: "contact",
-    },
-  ];
+  // While the phone menu is open, hold the page still and let Escape close it.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onResize = () => setOpen(false);
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [open]);
 
   return (
-    <div className="top-0 flex justify-between items-center w-full h-20 px-4 text-white bg-black fixed">
-      <div>
-        <h1 className="text-5xl font-signature ml-2">Usman</h1>
-      </div>
-
-      {/* Desktop Menu */}
-      <ul className="hidden md:flex">
-        {links.map(({ id, link }) => (
-          <li
-            key={id}
-            className="px-4 cursor-pointer capitalize font-medium text-gray-400 hover:scale-105 duration-200"
-          >
-            <Link to={link} smooth duration={500} offset={-100}>
-              {link}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {/* Hamburger Menu Icon */}
-      <div
-        onClick={() => setNav(!nav)}
-        className="cursor-pointer pr-4 z-10 text-gray-400 md:hidden"
+    <header className="sticky top-0 z-20 bg-ink">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
       >
-        {nav ? <FaTimes size={30} /> : <FaBars size={30} />}
-      </div>
+        <a
+          href="#home"
+          aria-label="Usman, back to top"
+          onClick={() => setOpen(false)}
+          className="font-signature text-4xl"
+        >
+          Usman
+        </a>
 
-      {/* Mobile Menu */}
-      {nav && (
-        <ul className="flex flex-col justify-center items-center absolute top-0 left-0 w-full h-screen bg-gradient-to-b from-black to-gray-800 text-gray-400">
-          {links.map(({ id, link }) => (
-            <li
-              key={id}
-              className="px-4 cursor-pointer capitalize py-6 text-4xl"
-            >
-              <Link
-                onClick={() => setNav(!nav)}
-                to={link}
-                smooth
-                duration={500}
-                offset={-100}
+        <ul className="hidden gap-8 md:flex">
+          {sections.map((id) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className={`border-b-2 py-1 font-medium capitalize transition-colors duration-200 ${
+                  active === id
+                    ? "border-accent text-white"
+                    : "border-transparent text-soft hover:text-white"
+                }`}
               >
-                {link}
-              </Link>
+                {id}
+              </a>
             </li>
           ))}
-
-          {/* Social Links for Mobile Menu */}
-          <div className="mt-8">
-            <SocialLinksMobile />
-          </div>
         </ul>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="phone-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="-mr-3 p-3 md:hidden"
+        >
+          {open ? <FaTimes size={24} /> : <FaBars size={24} />}
+        </button>
+      </nav>
+
+      {open && (
+        <div
+          id="phone-menu"
+          className="absolute inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto bg-ink px-5 pt-6 md:hidden"
+        >
+          <ul>
+            {sections.map((id) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={() => setOpen(false)}
+                  className={`block py-4 text-3xl font-semibold capitalize ${
+                    active === id ? "text-accent" : "text-white"
+                  }`}
+                >
+                  {id}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
+            <SocialLinks />
+          </div>
+        </div>
       )}
-    </div>
-  );
-};
-
-// New Component for Mobile Social Links
-const SocialLinksMobile = () => {
-  const links = [
-    {
-      id: 1,
-      child: (
-        <>
-          <FaLinkedin size={30} />
-        </>
-      ),
-      href: "https://www.linkedin.com/in/osmanmunir/",
-    },
-    {
-      id: 2,
-      child: (
-        <>
-          <FaGithub size={30} />
-        </>
-      ),
-      href: "https://github.com/usmaan30",
-    },
-    {
-      id: 3,
-      child: (
-        <>
-          <HiOutlineMail size={30} />
-        </>
-      ),
-      href: "mailto:usmanmunir1008@gmail.com",
-    },
-    {
-      id: 4,
-      child: (
-        <>
-          <BsFillPersonLinesFill size={30} />
-        </>
-      ),
-      href: "../../public/UsmanMunir-Resume-FE.pdf",
-      download: true,
-    },
-  ];
-
-  return (
-    <ul className="flex flex-row items-center">
-      {links.map(({ id, child, href, download }) => (
-        <li key={id} className="py-2">
-          <a
-            href={href}
-            className="flex justify-between p-4 items-center w-full text-white"
-            download={download}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {child}
-          </a>
-        </li>
-      ))}
-    </ul>
+    </header>
   );
 };
 

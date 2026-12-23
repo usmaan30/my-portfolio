@@ -1,59 +1,57 @@
-const Contact = () => {
-  return (
-    <div
-      name="contact"
-      className="w-full h-full bg-gradient-to-b from-black 
-    to-gray-800 p-4 text-white"
-    >
-      <div className="flex flex-col p-4 justify-center max-w-screen-lg mx-auto h-full">
-        <div className="pb-8">
-          <p className="text-4xl font-bold inline border-b-4 border-gray-500">
-            Contact
-          </p>
-          <p className="py-6">Submit the form to get in touch with me</p>
-        </div>
+import { profile } from "../data/profile";
 
-        <div className="flex justify-center items-center">
-          <form
-            action="https://getform.io/f/ajjelyqa"
-            method="POST"
-            className="flex flex-col w-full md:w-1/2"
-          >
-            <input
-              type="text"
-              name="name"
-              placeholder="Enter you Name"
-              required
-              className="p-2 bg-transparent border-2 rounded-md text-white 
-              focus:outline-none"
-            />
-            <input
-              type="text"
-              name="email"
-              placeholder="Enter you Email"
-              required
-              className="my-4 p-2 bg-transparent border-2 rounded-md text-white 
-              focus:outline-none"
-            />
-            <textarea
-              name="message"
-              placeholder="Enter your message"
-              required
-              rows="10"
-              className="p-2 
-            bg-transparent border-2 rounded-md text-white focus:outline-none"
-            ></textarea>
-            <button
-              className="text-white bg-gradient-to-b from-cyan-500 to-blue-500 
-            px-6 py-3 my-8 mx-auto flex items-center rounded-md hover:scale-110 duration-300"
-            >
-              Lets talk
-            </button>
-          </form>
-        </div>
+const Contact = () => (
+  <section id="contact" className="bg-raised">
+    <div className="section grid gap-12 md:grid-cols-2 md:gap-20">
+      <div>
+        <h2 className="section-title">Contact</h2>
+        <p className="mt-6 max-w-prose text-lg leading-relaxed text-soft">
+          Have a role or a project in mind? Send me a message here, or email me
+          directly.
+        </p>
+        <a
+          href={`mailto:${profile.email}`}
+          className="text-link mt-4 inline-block break-all text-lg"
+        >
+          {profile.email}
+        </a>
       </div>
+
+      <form
+        action="https://getform.io/f/ajjelyqa"
+        method="POST"
+        className="space-y-5"
+      >
+        <label className="block font-medium">
+          Your name
+          <input
+            type="text"
+            name="name"
+            autoComplete="name"
+            required
+            className="field"
+          />
+        </label>
+        <label className="block font-medium">
+          Your email
+          <input
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            className="field"
+          />
+        </label>
+        <label className="block font-medium">
+          Message
+          <textarea name="message" required rows="6" className="field" />
+        </label>
+        <button type="submit" className="button button-primary">
+          Send message
+        </button>
+      </form>
     </div>
-  );
-};
+  </section>
+);
 
 export default Contact;

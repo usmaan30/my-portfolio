@@ -1,117 +1,41 @@
-import HeroImage from "../assests/heroImage2 (1).png";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import { Link } from "react-scroll";
-import { FaLinkedin, FaGithub } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
-import { BsFillPersonLinesFill } from "react-icons/bs";
+import { FiDownload } from "react-icons/fi";
+import { profile } from "../data/profile";
+import SocialLinks from "./SocialLinks";
 
-const Home = () => {
-  return (
-    <div
-      name="home"
-      className="flex items-center min-h-screen w-full bg-gradient-to-b from-black via-black to-gray-800 mt-10"
-    >
-      <div className="max-w-screen-lg mx-auto flex flex-col items-center justify-center h-full px-4 md:flex-row">
-        <div className="flex flex-col justify-center h-full">
-          <h2 className="text-4xl sm:text-7xl font-bold text-white">
-            I am a Frontend Developer
-          </h2>
-          <p className="text-gray-400 py-4 max-w-md">
-            I have 1 year of experience building and desgining software.
-            Currently, I love to work on web applications using technologies
-            like React, Tailwind, node.js Next JS.
-          </p>
-          <div className="my-2 lg:hidden">
-            <SocialLinksMobile />
-          </div>
-
-          <div>
-            <Link
-              to="portfolio"
-              smooth
-              duration={500}
-              offset={-100}
-              className="group text-white w-fit px-6 py-3 my-2 flex items-center rounded-md bg-gradient-to-r from-cyan-500 to-blue-500 cursor-pointer"
-            >
-              Portfolio
-              <span className="group-hover:rotate-90 duration-300">
-                <MdOutlineKeyboardArrowRight size={25} className="ml-1" />
-              </span>
-            </Link>
-          </div>
-        </div>
-
-        <div>
-          <img
-            src={HeroImage}
-            alt="my profile"
-            className="rounded-2xl mx-auto w-2/3 md:w-full"
-          />
+const Home = () => (
+  <section
+    id="home"
+    className="mx-auto flex w-full max-w-6xl flex-col-reverse gap-10 px-5 pb-16 pt-14 sm:px-8 md:flex-row md:items-center md:justify-between md:pb-20 md:pt-24"
+  >
+    <div>
+      <h1 className="signature -ml-1 w-fit pr-4 font-signature text-[clamp(4.25rem,14vw,10.5rem)] leading-[1.05]">
+        {profile.name}
+      </h1>
+      <p className="mt-6 max-w-2xl text-2xl font-semibold leading-snug sm:text-3xl">
+        Frontend developer building web apps with React, Vue and Tailwind CSS.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <a href="#portfolio" className="button button-primary">
+          See my work
+        </a>
+        <a href={profile.resume} download className="button button-outline">
+          <FiDownload size={18} aria-hidden="true" />
+          Download resume
+        </a>
+        <div className="sm:ml-2">
+          <SocialLinks />
         </div>
       </div>
     </div>
-  );
-};
 
-// New Component for Mobile Social Links
-export const SocialLinksMobile = () => {
-  const links = [
-    {
-      id: 1,
-      child: (
-        <>
-          <FaLinkedin size={30} />
-        </>
-      ),
-      href: "https://www.linkedin.com/in/osmanmunir/",
-    },
-    {
-      id: 2,
-      child: (
-        <>
-          <FaGithub size={30} />
-        </>
-      ),
-      href: "https://github.com/usmaan30",
-    },
-    {
-      id: 3,
-      child: (
-        <>
-          <HiOutlineMail size={30} />
-        </>
-      ),
-      href: "mailto:usmanmunir1008@gmail.com",
-    },
-    {
-      id: 4,
-      child: (
-        <>
-          <BsFillPersonLinesFill size={30} />
-        </>
-      ),
-      href: "../../public/UsmanMunir_Resume.pdf",
-      download: true,
-    },
-  ];
-
-  return (
-    <ul className="flex flex-row items-center">
-      {links.map(({ id, child, href, download }) => (
-        <li key={id} className="py-2">
-          <a
-            href={href}
-            className="flex justify-between m-2 p-2 items-center w-full text-white"
-            download={download}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {child}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-};
+    {profile.photo && (
+      <img
+        src={profile.photo}
+        alt={profile.name}
+        className="aspect-[4/5] w-40 shrink-0 rounded-2xl object-cover md:w-64 lg:w-72"
+      />
+    )}
+  </section>
+);
 
 export default Home;

@@ -1,95 +1,137 @@
-import rapidCourier from "../assests/portfolio/rapid-courier.jpg";
-import simplePotfolio from "../assests/portfolio/simple-portfolio.jpg";
-import adoptMe from "../assests/portfolio/adopt-me.jpg";
-import finsys from "../assests/portfolio/finsys.jpg";
-// import reactParallax from "../assests/portfolio/reactParallax.jpg";
-import reactSmooth from "../assests/portfolio/reactSmooth.jpg";
-import reactWeather from "../assests/portfolio/reactWeather.jpg";
-const Portfolio = () => {
-  const portfolios = [
-    {
-      id: 1,
-      src: adoptMe,
-      liveLink: "https://adopt-mee-please.netlify.app/",
-      codeLink: "https://github.com/usmaan30/adopt-me",
-    },
-    {
-      id: 2,
-      src: simplePotfolio,
-      liveLink: "https://usmaan30.github.io/simple-Portfolio/",
-      codeLink: "https://github.com/usmaan30/simple-Portfolio",
-    },
-    {
-      id: 3,
-      src: rapidCourier,
-      liveLink: "https://usmaan30.github.io/Rapid-kurier/",
-      codeLink: "https://github.com/usmaan30/Rapid-kurier",
-    },
-    {
-      id: 4,
-      src: reactSmooth,
-      // liveLink: "https://adopt-mee-please.netlify.app/",
-      // codeLink: "https://github.com/usmaan30/adopt-me",
-    },
-    {
-      id: 5,
-      src: finsys,
-      liveLink: "https://usmaan30.github.io/project_finsys/",
-      codeLink: "https://github.com/usmaan30/project_finsys",
-    },
-    {
-      id: 6,
-      src: reactWeather,
-      // liveLink: "https://adopt-mee-please.netlify.app/",
-      // codeLink: "https://github.com/usmaan30/adopt-me",
-    },
-  ];
+import PropTypes from "prop-types";
+import { featuredProjects, moreProjects } from "../data/profile";
+import Reveal from "./Reveal";
+
+const projectType = {
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+  tech: PropTypes.string.isRequired,
+  image: PropTypes.string,
+  live: PropTypes.string,
+  liveLabel: PropTypes.string,
+  code: PropTypes.string,
+};
+
+const ProjectLinks = ({ title, live, liveLabel = "Visit site", code }) => {
+  if (!live && !code) return null;
 
   return (
-    <div
-      name="portfolio"
-      className="flex items-center bg-gradient-to-b from-black to-gray-800 w-full text-white min-h-screen"
-    >
-      <div className="max-w-screen-lg p-4 mx-auto flex flex-col justify-center w-full h-full">
-        <div className="pb-8">
-          <p className="text-4xl font-bold inline border-b-4 border-gray-500">
-            Portfolio
-          </p>
-          <p className="py-6">Check out some of my work right here</p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 px-12 sm:px-0">
-          {portfolios.map(({ id, src, liveLink, codeLink }) => (
-            <div key={id} className="shadow-md shadow-gray-600 rounded-lg">
-              <img
-                src={src}
-                alt="Picture"
-                className="rounded-md duration-200 hover:scale-105"
-              />
-              <div className="flex items-center justify-center">
-                <a
-                  href={liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex justify-center w-1/2 px-6 py-3 m-4 duration-200 hover:scale-105"
-                >
-                  Live
-                </a>
-                <a
-                  href={codeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex justify-center w-1/2 px-6 py-3 m-4 duration-200 hover:scale-105"
-                >
-                  Code
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="mt-4 flex gap-6">
+      {live && (
+        <a
+          href={live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${liveLabel}: ${title}`}
+          className="text-link"
+        >
+          {liveLabel}
+        </a>
+      )}
+      {code && (
+        <a
+          href={code}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View code: ${title}`}
+          className="text-link"
+        >
+          View code
+        </a>
+      )}
     </div>
   );
 };
+
+ProjectLinks.propTypes = {
+  title: projectType.title,
+  live: projectType.live,
+  liveLabel: projectType.liveLabel,
+  code: projectType.code,
+};
+
+const frame = "block aspect-[12/7] overflow-hidden rounded-lg ring-1 ring-line";
+const picture = "h-full w-full object-cover object-top";
+
+const FeaturedProject = ({ project, imageRight }) => {
+  const { title, description, tech, image, live } = project;
+
+  return (
+    <article
+      className={
+        image ? "grid items-center gap-8 md:grid-cols-5 md:gap-12" : "max-w-3xl"
+      }
+    >
+      {image && (
+        <Reveal
+          className={`md:col-span-3 ${imageRight ? "md:order-last" : ""}`}
+        >
+          {live ? (
+            // The text link below goes to the same place, so this one is hidden
+            // from keyboards and screen readers to avoid a duplicate.
+            <a
+              href={live}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={-1}
+              aria-hidden="true"
+              className={`${frame} transition-shadow duration-200 hover:ring-2 hover:ring-accent`}
+            >
+              <img src={image} alt="" className={picture} />
+            </a>
+          ) : (
+            <div className={frame}>
+              <img
+                src={image}
+                alt={`Screenshot of ${title}`}
+                className={picture}
+              />
+            </div>
+          )}
+        </Reveal>
+      )}
+      <div className="md:col-span-2">
+        <h3 className="text-2xl font-bold sm:text-3xl">{title}</h3>
+        <p className="mt-4 text-lg leading-relaxed text-soft">{description}</p>
+        <p className="mt-4 font-medium">Built with {tech}</p>
+        <ProjectLinks {...project} />
+      </div>
+    </article>
+  );
+};
+
+FeaturedProject.propTypes = {
+  project: PropTypes.shape(projectType).isRequired,
+  imageRight: PropTypes.bool.isRequired,
+};
+
+const Portfolio = () => (
+  <section id="portfolio" className="section !pt-10">
+    <h2 className="section-title">Portfolio</h2>
+
+    <div className="mt-10 space-y-16 md:space-y-20">
+      {featuredProjects.map((project, index) => (
+        <FeaturedProject
+          key={project.title}
+          project={project}
+          imageRight={index % 2 === 1}
+        />
+      ))}
+    </div>
+
+    <div className="mt-16 grid gap-x-10 gap-y-12 border-t border-line pt-12 md:mt-20 md:grid-cols-2">
+      {moreProjects.map((project) => (
+        <article key={project.title}>
+          <h3 className="text-xl font-bold">{project.title}</h3>
+          <p className="mt-2 leading-relaxed text-soft">
+            {project.description}
+          </p>
+          <p className="mt-3 text-sm font-medium">Built with {project.tech}</p>
+          <ProjectLinks {...project} />
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Portfolio;

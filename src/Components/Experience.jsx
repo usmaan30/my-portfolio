@@ -1,91 +1,51 @@
-import html from "../assests/html.png";
-import css from "../assests/css.png";
-import javascript from "../assests/javascript.png";
-import reactimage from "../assests/react.png";
-import tailwind from "../assests/tailwind.png";
-import github from "../assests/github.png";
-// import nextjs from "../assests/nextjs.png";
-// import graphql from "../assests/graphql.png";
+import { education, jobs } from "../data/profile";
 
-const Experience = () => {
-  const techs = [
-    {
-      id: 1,
-      src: html,
-      title: "HTML",
-      style: "shadow-orange-500",
-    },
-    {
-      id: 2,
-      src: css,
-      title: "CSS",
-      style: "shadow-blue-500",
-    },
-    {
-      id: 3,
-      src: javascript,
-      title: "JavaScript",
-      style: "shadow-yellow-500",
-    },
-    {
-      id: 4,
-      src: reactimage,
-      title: "React",
-      style: "shadow-blue-600",
-    },
-    {
-      id: 5,
-      src: tailwind,
-      title: "Tailwind",
-      style: "shadow-sky-400",
-    },
-    // {
-    //   id: 6,
-    //   src: nextjs,
-    //   title: "Next JS",
-    //   style: "shadow-white",
-    // },
-    // {
-    //   id: 7,
-    //   src: graphql,
-    //   title: "GraphQL",
-    //   style: "shadow-pink-400",
-    // },
-    {
-      id: 8,
-      src: github,
-      title: "GitHub",
-      style: "shadow-gray-400",
-    },
-  ];
+const row = "grid gap-2 md:grid-cols-[14rem_1fr] md:gap-10";
 
-  return (
-    <div
-      name="experience"
-      className="flex items-center bg-gradient-to-b from-gray-800 to-black w-full min-h-screen"
-    >
-      <div className="max-w-screen-lg mx-auto p-4 flex flex-col justify-center w-full h-full text-white">
-        <div>
-          <p className="text-4xl font-bold border-b-4 border-gray-500 inline">
-            Experience
-          </p>
-          <p className="py-6">These are the technologies I have worked with</p>
-        </div>
-
-        <div className="w-full grid grid-cols-2 sm:grid-cols-3 gap-8 text-center py-8 px-12 sm:px-0">
-          {techs.map(({ id, src, title, style }) => (
-            <div
-              key={id}
-              className={`shadow-md hover:scale-105 duration-500 py-2 rounded-lg ${style}`}
-            >
-              <img src={src} alt="" className="w-20 mx-auto" />
-              <p className="mt-4">{title}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+const Experience = () => (
+  <section id="experience" className="section">
+    <h2 className="section-title">Experience</h2>
+    <div className="mt-10 space-y-12">
+      {jobs.map(({ role, place, dates, points }) => (
+        <article key={place + dates} className={row}>
+          <p className="text-soft md:pt-1">{dates}</p>
+          <div>
+            <h3 className="text-xl font-bold">{role}</h3>
+            <p className="mt-1 font-medium">{place}</p>
+            <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-soft marker:text-line">
+              {points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
     </div>
-  );
-};
+
+    <h2 className="section-title mt-20">Education and certificates</h2>
+    <div className="mt-10 space-y-8">
+      {education.map(({ title, place, dates, link }) => (
+        <article key={title} className={row}>
+          <p className="text-soft md:pt-1">{dates}</p>
+          <div>
+            <h3 className="text-xl font-bold">{title}</h3>
+            <p className="mt-1 text-soft">{place}</p>
+            {link && (
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View certificate: ${title}`}
+                className="text-link mt-2 inline-block"
+              >
+                View certificate
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Experience;

@@ -1,73 +1,29 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
-import { BsFillPersonLinesFill } from "react-icons/bs";
-const SocialLinks = () => {
-  const links = [
-    {
-      id: 1,
-      child: (
-        <>
-          Linkedin <FaLinkedin size={30} />
-        </>
-      ),
-      href: "https://www.linkedin.com/in/osmanmunir/",
-      style: "rounded-tr-md",
-    },
-    {
-      id: 2,
-      child: (
-        <>
-          Github <FaGithub size={30} />
-        </>
-      ),
-      href: "https://github.com/usmaan30",
-    },
-    {
-      id: 3,
-      child: (
-        <>
-          Email <HiOutlineMail size={30} />
-        </>
-      ),
-      href: "mailto:usmanmunir1008@gmail.com",
-    },
-    {
-      id: 4,
-      child: (
-        <>
-          Download Resume <BsFillPersonLinesFill size={30} />
-        </>
-      ),
-      href: "../../public/UsmanMunir-Resume-FE.pdf",
-      style: "rounded-br-md",
-      download: true,
-    },
-  ];
-  return (
-    <div className="hidden lg:flex flex-col top-[35%] left-0 fixed">
-      <ul>
-        {links.map(({ id, child, href, style, download }) => (
-          <li
-            key={id}
-            className={
-              "flex justify-between items-center w-40 h-14 px-4 ml-[-100px] hover:ml-[-10px] hover:rounded-md duration-300 bg-gray-500" +
-              " " +
-              style
-            }
-          >
-            <a
-              href={href}
-              className="flex justify-between items-center w-full text-white"
-              download={download}
-              target="_blank"
-            >
-              {child}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
+import { profile } from "../data/profile";
+
+const links = [
+  { label: "LinkedIn", href: profile.linkedin, Icon: FaLinkedin },
+  { label: "GitHub", href: profile.github, Icon: FaGithub },
+  { label: "Email", href: `mailto:${profile.email}`, Icon: HiOutlineMail },
+];
+
+const SocialLinks = () => (
+  <ul className="-ml-3 flex">
+    {links.map(({ label, href, Icon }) => (
+      <li key={label}>
+        <a
+          href={href}
+          aria-label={label}
+          target={href.startsWith("http") ? "_blank" : undefined}
+          rel="noopener noreferrer"
+          className="block p-3 text-soft transition-colors duration-200 hover:text-accent"
+        >
+          <Icon size={26} aria-hidden="true" />
+        </a>
+      </li>
+    ))}
+  </ul>
+);
 
 export default SocialLinks;
