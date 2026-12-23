@@ -1,4 +1,5 @@
 import { profile } from "../data/profile";
+import ContactForm from "./ContactForm";
 
 const Contact = () => (
   <section id="contact" className="bg-raised">
@@ -17,39 +18,7 @@ const Contact = () => (
         </a>
       </div>
 
-      <form
-        action="https://getform.io/f/ajjelyqa"
-        method="POST"
-        className="space-y-5"
-      >
-        <label className="block font-medium">
-          Your name
-          <input
-            type="text"
-            name="name"
-            autoComplete="name"
-            required
-            className="field"
-          />
-        </label>
-        <label className="block font-medium">
-          Your email
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            className="field"
-          />
-        </label>
-        <label className="block font-medium">
-          Message
-          <textarea name="message" required rows="6" className="field" />
-        </label>
-        <button type="submit" className="button button-primary">
-          Send message
-        </button>
-      </form>
+      <ContactForm />
     </div>
   </section>
 );
