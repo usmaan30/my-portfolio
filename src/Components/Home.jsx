@@ -12,7 +12,7 @@ const Home = () => (
         {profile.name}
       </h1>
       <p className="mt-6 max-w-2xl text-2xl font-semibold leading-snug sm:text-3xl">
-        Frontend developer building web apps with React, Vue and Tailwind CSS.
+        Full-stack developer building web apps with React, Vue and Tailwind CSS.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
         <a href="#portfolio" className="button button-primary">

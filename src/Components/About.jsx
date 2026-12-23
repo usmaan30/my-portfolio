@@ -7,18 +7,19 @@ const About = () => (
         <h2 className="section-title">About</h2>
         <div className="mt-8 max-w-prose space-y-5 text-lg leading-relaxed text-soft">
           <p>
-            I&apos;m a frontend developer with around two years of professional
-            experience and a computer science degree from Air University,
-            Islamabad. I turn designs into responsive pages and reusable
-            components, then test them across browsers and devices.
+            I&apos;m a full-stack developer with around two years of
+            professional experience and a computer science degree from Air
+            University, Islamabad. My strongest side is the frontend: I turn
+            designs into responsive pages and reusable components, then test
+            them across browsers and devices.
           </p>
           <p>
             I use AI coding tools such as Claude Code and Codex. I write the
             guidelines they follow and review their code before it goes in.
           </p>
           <p>
-            I&apos;m now expanding into full-stack work with Next.js and
-            PostgreSQL. I live in Multan, Pakistan, and I&apos;m open to
+            On the backend, I&apos;m building up my skills in Next.js API routes
+            and PostgreSQL. I live in Multan, Pakistan, and I&apos;m open to
             relocating.
           </p>
         </div>

@@ -11,7 +11,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/osmanmunir/",
   github: "https://github.com/usmaan30",
   // Files in the public folder are served from the site root.
-  resume: "/UsmanMunir-Resume-FE.pdf",
+  resume: "/Usman_Munir_Full_Stack_Developer_CV.pdf",
   // To show your photo: put it in the public folder as photo.jpg,
   // then change null to "/photo.jpg".
   photo: null,
@@ -77,7 +77,10 @@ export const skills = [
     items:
       "HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Vue.js, Inertia.js, Tailwind CSS",
   },
-  { group: "Database", items: "SQL, PostgreSQL" },
+  {
+    group: "Backend and database",
+    items: "Next.js API routes, PostgreSQL, SQL",
+  },
   {
     group: "Shopify",
     items:
