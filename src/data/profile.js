@@ -1,3 +1,4 @@
+import cuecast from "../assests/portfolio/cuecast.webp";
 import rapidKurier from "../assests/portfolio/rapid-kurier.webp";
 import shopifySections from "../assests/portfolio/shopify-sections.webp";
 import topWorldHotel from "../assests/portfolio/top-world-hotel.webp";
@@ -19,6 +20,21 @@ export const profile = {
 // Shown large, in this order. An image, live link and code link are all optional.
 export const featuredProjects = [
   {
+    title: "Top World Hotel",
+    description:
+      "A collection of boutique and luxury hotels around the world, which I worked on at Dev Paragon. I built the hotel listing and detail pages, the search and filters, and reusable components used across the site.",
+    tech: "Vue.js and Tailwind CSS",
+    image: topWorldHotel,
+    live: "https://www.topworldhotel.com/",
+  },
+  {
+    title: "Cuecast",
+    description:
+      "A web app that turns a phone into the remote for a PDF presentation on a laptop. Scan a QR code to pair, then change slides, black out the screen or point with a laser. The PDF never leaves the laptop. Built with AI assistance.",
+    tech: "Next.js, NestJS, Socket.IO and TypeScript",
+    image: cuecast,
+  },
+  {
     title: "Rapid Kurier GmbH",
     description:
       "A website for a courier company in Rüsselsheim, Germany. Visitors can switch between German and English, read about each service and send an enquiry straight to the business.",
@@ -26,14 +42,6 @@ export const featuredProjects = [
     image: rapidKurier,
     live: "https://rapidkurier.netlify.app/",
     code: "https://github.com/usmaan30/rapid-kurier_react",
-  },
-  {
-    title: "Top World Hotel",
-    description:
-      "A collection of boutique and luxury hotels around the world, which I worked on at Dev Paragon. I built the hotel listing and detail pages, the search and filters, and reusable components used across the site.",
-    tech: "Vue.js and Tailwind CSS",
-    image: topWorldHotel,
-    live: "https://www.topworldhotel.com/",
   },
   {
     title: "Shopify sections",
