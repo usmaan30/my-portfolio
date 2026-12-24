@@ -9,9 +9,10 @@ const projectType = {
   image: PropTypes.string,
   live: PropTypes.string,
   code: PropTypes.string,
+  codeLabel: PropTypes.string,
 };
 
-const ProjectLinks = ({ title, live, code }) => {
+const ProjectLinks = ({ title, live, code, codeLabel = "View code" }) => {
   if (!live && !code) return null;
 
   return (
@@ -32,10 +33,10 @@ const ProjectLinks = ({ title, live, code }) => {
           href={code}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`View code: ${title}`}
+          aria-label={`${codeLabel}: ${title}`}
           className="text-link"
         >
-          View code
+          {codeLabel}
         </a>
       )}
     </div>
@@ -46,6 +47,7 @@ ProjectLinks.propTypes = {
   title: projectType.title,
   live: projectType.live,
   code: projectType.code,
+  codeLabel: projectType.codeLabel,
 };
 
 const frame = "block aspect-[12/7] overflow-hidden rounded-lg ring-1 ring-line";

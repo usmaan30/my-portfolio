@@ -30,7 +30,7 @@ export const featuredProjects = [
   {
     title: "Cuecast",
     description:
-      "A web app that turns a phone into the remote for a PDF presentation on a laptop. Scan a QR code to pair, then change slides, black out the screen or point with a laser. The PDF never leaves the laptop. Built with AI assistance.",
+      "A web app that turns a phone into the remote for a PDF presentation on a laptop. Scan a QR code to pair, then change slides, black out the screen or point with a laser. The PDF never leaves the laptop.",
     tech: "Next.js, NestJS, Socket.IO and TypeScript",
     image: cuecast,
   },
@@ -38,10 +38,12 @@ export const featuredProjects = [
     title: "Rapid Kurier GmbH",
     description:
       "A website for a courier company in Rüsselsheim, Germany. Visitors can switch between German and English, read about each service and send an enquiry straight to the business.",
-    tech: "React, Tailwind CSS and React i18n",
+    tech:
+      "HTML, CSS and JavaScript, with an earlier version in React and Tailwind CSS",
     image: rapidKurier,
-    live: "https://rapidkurier.netlify.app/",
+    live: "https://rapidkurier.de/",
     code: "https://github.com/usmaan30/rapid-kurier_react",
+    codeLabel: "View React version code",
   },
   {
     title: "Shopify sections",
