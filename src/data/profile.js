@@ -1,4 +1,5 @@
 import cuecast from "../assests/portfolio/cuecast.webp";
+import devParagon from "../assests/portfolio/dev-paragon.webp";
 import rapidKurier from "../assests/portfolio/rapid-kurier.webp";
 import shopifySections from "../assests/portfolio/shopify-sections.webp";
 import topWorldHotel from "../assests/portfolio/top-world-hotel.webp";
@@ -22,7 +23,7 @@ export const featuredProjects = [
   {
     title: "Top World Hotel",
     description:
-      "A collection of boutique and luxury hotels around the world, which I worked on at Dev Paragon. I built the hotel listing and detail pages, the search and filters, and reusable components used across the site.",
+      "A collection of boutique and luxury hotels around the world, from my time at Dev Paragon. I built the entire UI, including the hotel listing and detail pages, the search and filters, and the reusable components behind them.",
     tech: "Vue.js and Tailwind CSS",
     image: topWorldHotel,
     live: "https://www.topworldhotel.com/",
@@ -43,7 +44,14 @@ export const featuredProjects = [
     image: rapidKurier,
     live: "https://rapidkurier.de/",
     code: "https://github.com/usmaan30/rapid-kurier_react",
-    codeLabel: "View React version code",
+  },
+  {
+    title: "Dev Paragon",
+    description:
+      "The website of Dev Paragon, the software company I worked for. I did the UI work.",
+    tech: "Tailwind CSS",
+    image: devParagon,
+    live: "https://devparagon.com/",
   },
   {
     title: "Shopify sections",
