@@ -1,4 +1,3 @@
-import partyGame from "../assests/portfolio/party-game.webp";
 import rapidKurier from "../assests/portfolio/rapid-kurier.webp";
 import shopifySections from "../assests/portfolio/shopify-sections.webp";
 import topWorldHotel from "../assests/portfolio/top-world-hotel.webp";
@@ -19,15 +18,6 @@ export const profile = {
 
 // Shown large, in this order. An image, live link and code link are all optional.
 export const featuredProjects = [
-  {
-    title: "Merryturn party game shows",
-    description:
-      "Survey-style party games that run in the browser and work offline, for playing on a TV or over Zoom. Hosts can edit the questions. I built them with Claude Code, directing and reviewing its work, and sell them on Etsy in four editions.",
-    tech: "React, TypeScript and Tailwind CSS",
-    image: partyGame,
-    live: "https://www.etsy.com/listing/4641550197",
-    liveLabel: "View on Etsy",
-  },
   {
     title: "Rapid Kurier GmbH",
     description:

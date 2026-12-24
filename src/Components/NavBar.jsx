@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
+import { profile } from "../data/profile";
 import useActiveSection from "../hooks/useActiveSection";
 import SocialLinks from "./SocialLinks";
 
@@ -36,11 +37,11 @@ const NavBar = () => {
       >
         <a
           href="#home"
-          aria-label="Usman, back to top"
+          aria-label={`${profile.name}, back to top`}
           onClick={() => setOpen(false)}
-          className="font-signature text-4xl"
+          className="text-xl font-bold tracking-tight transition-colors duration-200 hover:text-accent"
         >
-          Usman
+          {profile.name}
         </a>
 
         <ul className="hidden gap-8 md:flex">

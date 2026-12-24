@@ -8,11 +8,10 @@ const projectType = {
   tech: PropTypes.string.isRequired,
   image: PropTypes.string,
   live: PropTypes.string,
-  liveLabel: PropTypes.string,
   code: PropTypes.string,
 };
 
-const ProjectLinks = ({ title, live, liveLabel = "Visit site", code }) => {
+const ProjectLinks = ({ title, live, code }) => {
   if (!live && !code) return null;
 
   return (
@@ -22,10 +21,10 @@ const ProjectLinks = ({ title, live, liveLabel = "Visit site", code }) => {
           href={live}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${liveLabel}: ${title}`}
+          aria-label={`Visit site: ${title}`}
           className="text-link"
         >
-          {liveLabel}
+          Visit site
         </a>
       )}
       {code && (
@@ -46,7 +45,6 @@ const ProjectLinks = ({ title, live, liveLabel = "Visit site", code }) => {
 ProjectLinks.propTypes = {
   title: projectType.title,
   live: projectType.live,
-  liveLabel: projectType.liveLabel,
   code: projectType.code,
 };
 
